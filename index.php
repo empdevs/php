@@ -1,8 +1,9 @@
 <?php
-include 'config.php';
+include 'Food.php';
 ?>
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
   <meta charset="UTF-8">
   <title>Form Input Makanan</title>
@@ -23,7 +24,7 @@ include 'config.php';
       background-color: #fff;
       padding: 25px 35px;
       border-radius: 12px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
       width: 320px;
       margin-bottom: 40px;
     }
@@ -78,12 +79,13 @@ include 'config.php';
       width: 80%;
       max-width: 800px;
       background-color: #fff;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
       border-radius: 12px;
       overflow: hidden;
     }
 
-    th, td {
+    th,
+    td {
       padding: 12px 15px;
       border-bottom: 1px solid #ddd;
       text-align: left;
@@ -97,7 +99,8 @@ include 'config.php';
     tr:hover {
       background-color: #f1f1f1;
     }
-      .action-btn {
+
+    .action-btn {
       padding: 6px 10px;
       margin-right: 5px;
       border: none;
@@ -105,12 +108,25 @@ include 'config.php';
       cursor: pointer;
       color: white;
     }
-    .edit { background-color: #28a745; }
-    .edit:hover { background-color: #1e7e34; }
-    .delete { background-color: #dc3545; }
-    .delete:hover { background-color: #c82333; }
+
+    .edit {
+      background-color: #28a745;
+    }
+
+    .edit:hover {
+      background-color: #1e7e34;
+    }
+
+    .delete {
+      background-color: #dc3545;
+    }
+
+    .delete:hover {
+      background-color: #c82333;
+    }
   </style>
 </head>
+
 <body>
   <div class="form-container">
     <h2>Input Data Makanan</h2>
@@ -127,7 +143,7 @@ include 'config.php';
       <button type="submit">Simpan</button>
     </form>
   </div>
-   <!-- Tabel Data Makanan -->
+  <!-- Tabel Data Makanan -->
   <h2>Daftar Makanan</h2>
   <table>
     <tr>
@@ -138,9 +154,10 @@ include 'config.php';
       <th>Aksi</th>
     </tr>
     <?php
-    $result = mysqli_query($conn, "SELECT * FROM foods ORDER BY id DESC");
-    if ($result && mysqli_num_rows($result) > 0) {
-      while ($row = mysqli_fetch_assoc($result)) {
+    $food = new Food();
+    $result = $food->getAll();
+    if ($result && count($result) > 0) {
+      foreach ($result as $row) {
         echo "<tr>
                 <td>{$row['id']}</td>
                 <td>{$row['name']}</td>
@@ -157,8 +174,8 @@ include 'config.php';
     } else {
       echo "<tr><td colspan='4' style='text-align:center;'>Belum ada data makanan</td></tr>";
     }
-    mysqli_close($conn);
     ?>
   </table>
 </body>
+
 </html>

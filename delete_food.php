@@ -1,9 +1,9 @@
 <?php
-include 'config.php';
+include 'Food.php';
 $id = $_GET['id'];
-
-$sql = "DELETE FROM foods WHERE id=$id";
-if (mysqli_query($conn, $sql)) {
+$food = new Food();
+$isSuccess = $food->delete($id);
+if ($isSuccess) {
   echo "<script>
           alert('Data berhasil dihapus!');
           window.location.href = 'index.php';
@@ -16,4 +16,3 @@ if (mysqli_query($conn, $sql)) {
 }
 
 mysqli_close($conn);
-?>

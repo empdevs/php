@@ -1,13 +1,16 @@
 <?php
-include 'config.php';
+include 'Food.php';
 
 $id = $_POST['id'];
 $name = $_POST['name'];
 $category = $_POST['category'];
 $price = $_POST['price'];
 
-$sql = "UPDATE foods SET name='$name', category='$category', price='$price' WHERE id=$id";
-if (mysqli_query($conn, $sql)) {
+$food = new Food();
+
+$isSuccess = $food->update($name, $category, $price, $id);
+
+if ($isSuccess) {
   echo "<script>
           alert('Data berhasil diperbarui!');
           window.location.href = 'index.php';
@@ -18,6 +21,3 @@ if (mysqli_query($conn, $sql)) {
           window.location.href = 'index.php';
         </script>";
 }
-
-mysqli_close($conn);
-?>

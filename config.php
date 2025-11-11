@@ -1,13 +1,20 @@
 <?php
-$servername = "localhost";
-$username = "root";
-$password = ""; 
-$database = "db_restaurant";
+class Database
+{
 
-$conn = mysqli_connect($servername, $username, $password, $database);
+    private $hostname = "localhost";
+    private $username = "root";
+    private $password = "";
+    private $database = "db_restaurant";
+    private $conn;
 
-if (!$conn) {
-    echo "<script>alert('Koneksi ke database gagal, silakan coba lagi nanti.');</script>";
-    exit;
+    public function connect()
+    {
+        $this->conn = new mysqli($this->hostname, $this->username, $this->password, $this->database);
+        if ($this->conn->connect_error) {
+            die("Connection failed" . $this->conn->connect_error);
+        }
+
+        return $this->conn;
+    }
 }
-?>

@@ -1,5 +1,7 @@
 <?php
-include 'config.php';
+include 'Food.php';
+
+$food = new Food();
 
 mysqli_report(MYSQLI_REPORT_OFF);
 
@@ -7,8 +9,7 @@ $name = $_POST['name'];
 $category = $_POST['category'];
 $price = $_POST['price'];
 
-$sql = "INSERT INTO foods (name, category, price) VALUES ('$name', '$category', '$price')";
-$isSuccess = mysqli_query($conn, $sql);
+$isSuccess = $food->create($name, $category, $price);
 if ($isSuccess) {
      echo "<script>
             alert('Data berhasil disimpan!');
@@ -21,5 +22,4 @@ if ($isSuccess) {
           </script>";
 }
 
-mysqli_close($conn);
 ?>
